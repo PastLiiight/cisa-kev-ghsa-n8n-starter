@@ -1,11 +1,13 @@
 # cisa-kev-ghsa-n8n-starter
 
 [![CI](https://github.com/PastLiiight/cisa-kev-ghsa-n8n-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/PastLiiight/cisa-kev-ghsa-n8n-starter/actions/workflows/ci.yml)
+[![Daily KEV & GHSA Snapshot](https://github.com/PastLiiight/cisa-kev-ghsa-n8n-starter/actions/workflows/daily-snapshot.yml/badge.svg)](https://github.com/PastLiiight/cisa-kev-ghsa-n8n-starter/actions/workflows/daily-snapshot.yml)
 
 Zero-dependency **CISA KEV (Known Exploited Vulnerabilities)** + **GitHub Security Advisories (GHSA)** + **FIRST.org Live EPSS** Python 3 starter CLI plus a ready-to-import **5-node n8n zero-day & ransomware alert workflow** for DevSecOps engineers, SOC teams, MSPs, and AI security agents.
 
 Query official public vulnerability feeds directly with no API keys, no proxies, and no `pip` installs.
 
+- **Browse today's live 15-advisory CISA KEV + Critical GHSA threat index:** [LIVE-KEV-GHSA.md](./LIVE-KEV-GHSA.md) *(auto-refreshed daily via GitHub Actions)*
 - **Run the hosted cloud Actor on Apify Store:** [CISA KEV, GitHub GHSA & EPSS Zero-Day Diff Monitor](https://apify.com/zhengheee/cisa-kev-ghsa-cve-diff)
 - **Need managed $299/mo custom SBOM & tech-stack zero-day watchlists?** [Request a private threat briefing at pastlight.dev](https://pastlight.dev/)
 
