@@ -1,0 +1,212 @@
+{
+  "name": "Past Light — CISA KEV, GitHub GHSA & EPSS Daily Zero-Day Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "pl-kev-schedule",
+      "name": "Daily Zero-Day Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/zhengheee~cisa-kev-ghsa-cve-diff/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"sources\": [\"CISA_KEV\", \"GITHUB_GHSA\"],\n  \"keywords\": \"\",\n  \"ecosystems\": [],\n  \"severities\": [\"critical\", \"high\"],\n  \"onlyRansomware\": false,\n  \"onlyInKev\": false,\n  \"minEpss\": 0,\n  \"updatedSinceDays\": 7,\n  \"maxItems\": 50\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "pl-kev-apify",
+      "name": "Run Apify CISA KEV & GHSA Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "in-cisa-kev-true",
+              "leftValue": "={{ Boolean($json.in_cisa_kev) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "known-ransomware-true",
+              "leftValue": "={{ Boolean($json.known_ransomware_use) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "high-epss-threshold",
+              "leftValue": "={{ Number($json.epss_score || 0) }}",
+              "rightValue": 0.5,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "pl-kev-if",
+      "name": "KEV, Ransomware, or High EPSS?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const v = $json;\nconst tag = v.known_ransomware_use ? '[RANSOMWARE KEV]' : (v.in_cisa_kev ? '[CISA KEV]' : '[CRITICAL GHSA]');\nconst epss = v.epss_score != null ? `${(Number(v.epss_score) * 100).toFixed(1)}%` : 'n/a';\nconst cvss = v.cvss_score != null ? String(v.cvss_score) : 'n/a';\nconst lines = [\n  `${tag} [${v.source_system || 'SEC'}] ${v.advisory_id || ''}${v.cve_id && v.cve_id !== v.advisory_id ? ' / ' + v.cve_id : ''} — ${v.title || ''}`,\n  `Vendor / Ecosystem: ${v.vendor_or_ecosystem || 'n/a'} | Product / Package: ${v.product_or_package || 'n/a'}`,\n  `Severity: ${String(v.severity || '').toUpperCase()} | CVSS: ${cvss} | EPSS: ${epss} | Forensic Triage: ${v.forensic_triage_required ? 'YES' : 'no'}`,\n  `CISA Due (UTC): ${v.due_date_utc || 'n/a'} | Published (UTC): ${v.published_at_utc || ''}`,\n  `Action / Patch: ${String(v.required_action_or_patch || '').slice(0, 260)}`,\n  `SHA-256: ${v.snapshot_sha256 || ''}`,\n  `Advisory URL: ${v.source_url || ''}`\n];\nreturn {\n  json: {\n    advisory_id: v.advisory_id,\n    cve_id: v.cve_id,\n    source_system: v.source_system,\n    severity: v.severity,\n    in_cisa_kev: Boolean(v.in_cisa_kev),\n    known_ransomware_use: Boolean(v.known_ransomware_use),\n    forensic_triage_required: Boolean(v.forensic_triage_required),\n    cvss_score: v.cvss_score,\n    epss_score: v.epss_score,\n    epss_percentile: v.epss_percentile,\n    vendor_or_ecosystem: v.vendor_or_ecosystem,\n    product_or_package: v.product_or_package,\n    title: v.title,\n    required_action_or_patch: v.required_action_or_patch,\n    published_at_utc: v.published_at_utc,\n    due_date_utc: v.due_date_utc,\n    cwes: v.cwes || [],\n    source_url: v.source_url,\n    snapshot_sha256: v.snapshot_sha256,\n    alert_text: lines.join('\\n')\n  }\n};"
+      },
+      "id": "pl-kev-format",
+      "name": "Format Security Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.alert_text, advisory_id: $json.advisory_id, cve_id: $json.cve_id, source_system: $json.source_system, severity: $json.severity, in_cisa_kev: $json.in_cisa_kev, known_ransomware_use: $json.known_ransomware_use, forensic_triage_required: $json.forensic_triage_required, cvss_score: $json.cvss_score, epss_score: $json.epss_score, vendor_or_ecosystem: $json.vendor_or_ecosystem, product_or_package: $json.product_or_package, title: $json.title, required_action_or_patch: $json.required_action_or_patch, published_at_utc: $json.published_at_utc, due_date_utc: $json.due_date_utc, source_url: $json.source_url, snapshot_sha256: $json.snapshot_sha256 }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "pl-kev-webhook",
+      "name": "Push Slack / SOC Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1260,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Zero-Day Check": {
+      "main": [
+        [
+          {
+            "node": "Run Apify CISA KEV & GHSA Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify CISA KEV & GHSA Monitor": {
+      "main": [
+        [
+          {
+            "node": "KEV, Ransomware, or High EPSS?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "KEV, Ransomware, or High EPSS?": {
+      "main": [
+        [
+          {
+            "node": "Format Security Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Format Security Alert": {
+      "main": [
+        [
+          {
+            "node": "Push Slack / SOC Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
