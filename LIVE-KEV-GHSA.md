@@ -2,8 +2,8 @@
 
 Auto-updated daily snapshot of cross-correlated **CISA Known Exploited Vulnerabilities (KEV)**, **GitHub Reviewed Security Advisories (GHSA)**, and live **FIRST.org EPSS** exploitation probability scores.
 
-- **Featured Advisories:** `15` (`In CISA KEV`: `10`, `GHSA`: `7`, `Known Ransomware`: `0`, `EPSS >= 50%`: `4`)
-- **Latest Advisory Publication (UTC):** `2026-12-17T22:23:37Z`
+- **Featured Advisories:** `15` (`In CISA KEV`: `10`, `GHSA`: `5`, `Known Ransomware`: `0`, `EPSS >= 50%`: `0`)
+- **Latest Advisory Publication (UTC):** `2026-12-18T23:13:21Z`
 - **Hosted Apify Actor (128 MB, Zero Proxy Cost, MCP & SOC/n8n Ready):** [apify.com/zhengheee/cisa-kev-ghsa-cve-diff](https://apify.com/zhengheee/cisa-kev-ghsa-cve-diff)
 - **Managed Custom SBOM & Tech-Stack Zero-Day Watchlists:** [pastlight.dev](https://pastlight.dev/)
 
@@ -11,21 +11,21 @@ Auto-updated daily snapshot of cross-correlated **CISA Known Exploited Vulnerabi
 
 | Signal | CVE / Advisory | Source | Vendor / Package | EPSS / CVSS | Title | Published | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **KEV / CRITICAL** | [CVE-2026-151754](https://nvd.nist.gov/vuln/detail/CVE-2026-151754) | `CISA_KEV` | Barracuda Networks: Email Security Gatewa… | `1.1%` / `-` | Barracuda Email Security Gateway OS Command Injection Vul… | `2026-12-17` | `f98d0e856b48` |
-| **KEV / CRITICAL** | [CVE-2026-133146](https://nvd.nist.gov/vuln/detail/CVE-2026-133146) | `CISA_KEV` | Ping Identity: PingAM | `-` / `-` | Ping Identity PingAM Incomplete List of Disallowed Inputs… | `2026-12-17` | `0746ef21e1cd` |
-| **CRITICAL** | [GHSA-v5f6-vr9p-5pr6](https://github.com/advisories/GHSA-v5f6-vr9p-5pr6) | `GITHUB_GHSA` | npm: @convex-dev/auth (< 0.0.9… | `-` / `9.3` | Convex Auth v1: Account takeover with phone sign-in | `2026-12-14` | `7521b5c73331` |
-| **KEV / CRITICAL** | [CVE-2026-154269](https://nvd.nist.gov/vuln/detail/CVE-2026-154269) | `CISA_KEV` | Drupal: Core | `-` / `-` | Drupal Core Missing Authorization Vulnerability | `2026-12-17` | `1cf5f8febfd1` |
-| **KEV / CRITICAL** | [CVE-2026-133968](https://github.com/advisories/GHSA-qc22-rmgc-vg94) | `CISA_KEV+GITHUB_GHSA` | pip: monailabel (< 0.8.6) | `78.2%` / `9.3` | MONAILabel: Path traversal in datastore upload endpoints… | `2026-12-16` | `4538f36985e6` |
-| **CRITICAL** | [GHSA-8294-qrgq-r2pw](https://github.com/advisories/GHSA-8294-qrgq-r2pw) | `GITHUB_GHSA` | npm: @convex-dev/auth (< 0.0.9… | `-` / `9.3` | Convex Auth v1: Password brute force bypassing the sign-i… | `2026-12-14` | `0eaa24648d29` |
-| **KEV / CRITICAL** | [CVE-2026-140097](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) | `CISA_KEV+GITHUB_GHSA` | npm: vite (>= 8.3.0, < 8.3.7);… | `59.5%` / `9.1` | Vite: Network-exposed development server permits remote c… | `2026-12-16` | `347ced430218` |
-| **KEV / CRITICAL** | [CVE-2025-29927](https://nvd.nist.gov/vuln/detail/CVE-2025-29927) | `CISA_KEV` | Vercel: Next.js | `99.2%` / `-` | Vercel Next.js Improper Authorization Vulnerability | `2026-12-16` | `2164a95d5264` |
-| **HIGH** | [CVE-2026-59872](https://github.com/advisories/GHSA-w8m6-r35w-9xrq) | `GITHUB_GHSA` | composer: baserproject/basercms (>=… | `-` / `8.6` | baserCMS Admin API SQL injection via unvalidated query co… | `2026-12-17` | `908c0be7819d` |
-| **KEV / CRITICAL** | [CVE-2025-4123](https://nvd.nist.gov/vuln/detail/CVE-2025-4123) | `CISA_KEV` | Grafana: Grafana | `98.8%` / `-` | Grafana Cross-Site Scripting and Open Redirect Vulnerabil… | `2026-12-16` | `e2a2e8d89ccd` |
-| **KEV / CRITICAL** | [CVE-2025-54249](https://nvd.nist.gov/vuln/detail/CVE-2025-54249) | `CISA_KEV` | Adobe: Experience Manager | `24.6%` / `-` | Adobe Experience Manager Server-Side Request Forgery Vuln… | `2026-12-16` | `8c44bc5e1f25` |
-| **HIGH** | [CVE-2026-68540](https://github.com/advisories/GHSA-v8x5-rchq-jr47) | `GITHUB_GHSA` | rust: fulgur (>= 0.6.0, < 0.33.… | `0.7%` / `7.5` | fulgur denial of service via quadratic style processing | `2026-12-17` | `ae80316a22ac` |
-| **KEV / CRITICAL** | [CVE-2025-4576](https://nvd.nist.gov/vuln/detail/CVE-2025-4576) | `CISA_KEV` | Liferay: Portal and DXP | `3.5%` / `-` | Liferay Portal and DXP Cross-Site Scripting Vulnerability | `2026-12-16` | `fb5081550180` |
-| **KEV / CRITICAL** | [CVE-2022-26771](https://nvd.nist.gov/vuln/detail/CVE-2022-26771) | `CISA_KEV` | Apple: Multiple Products | `2.3%` / `-` | Apple Multiple Products Out-of-Bounds Write Vulnerability | `2026-12-16` | `3aec0a0bbe0c` |
-| **HIGH** | [CVE-2026-59719](https://github.com/advisories/GHSA-v267-gpq6-pvhv) | `GITHUB_GHSA` | pip: vllm (< 0.25.0) | `-` / `8.2` | vllm: Oversized images can exhaust server memory and disr… | `2026-12-16` | `9ced7b47df94` |
+| **KEV / CRITICAL** | [CVE-2026-152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079) | `CISA_KEV` | Acronis: Acronis Backup | `0.8%` / `-` | Acronis Backup OS Command Injection Vulnerability | `2026-12-18` | `baed13c88a7b` |
+| **KEV / CRITICAL** | [CVE-2026-152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) | `CISA_KEV` | Acronis: Acronis Backup | `0.1%` / `-` | Acronis Backup Improper Authorization Vulnerability | `2026-12-18` | `09f02bddfa9e` |
+| **CRITICAL** | [CVE-2026-143945](https://github.com/advisories/GHSA-x786-6gw9-p85p) | `GITHUB_GHSA` | npm: node (>= 26.0.0, < 26.15.… | `1.2%` / `9.8` | Node.js: V8's JSON parser has a use-after-free | `2026-12-17` | `b5866f70a1e3` |
+| **KEV / CRITICAL** | [CVE-2026-146857](https://nvd.nist.gov/vuln/detail/CVE-2026-146857) | `CISA_KEV` | Mitel: MiCollab | `-` / `-` | Mitel MiCollab SQL Injection Vulnerability | `2026-12-18` | `11500ea58938` |
+| **KEV / CRITICAL** | [CVE-2026-146859](https://nvd.nist.gov/vuln/detail/CVE-2026-146859) | `CISA_KEV` | Mitel: MiCollab | `-` / `-` | Mitel MiCollab OS Command Injection Vulnerability | `2026-12-18` | `127d8ecfe656` |
+| **HIGH** | [CVE-2026-34583](https://github.com/advisories/GHSA-r86g-382c-jjp2) | `GITHUB_GHSA` | npm: terriajs-server (< 5.0.0-… | `-` / `7.5` | TerriaJS Server allows server-side request forgery throug… | `2026-12-18` | `6a9b5d8abd09` |
+| **KEV / CRITICAL** | [CVE-2026-146868](https://nvd.nist.gov/vuln/detail/CVE-2026-146868) | `CISA_KEV` | Mitel: MiCollab and MiVoice | `-` / `-` | Mitel MiCollab and MiVoice Unrestricted Upload of File wi… | `2026-12-18` | `4196dce6506b` |
+| **KEV / CRITICAL** | [CVE-2026-146879](https://nvd.nist.gov/vuln/detail/CVE-2026-146879) | `CISA_KEV` | Mitel: MiCollab | `-` / `-` | Mitel MiCollab Use of Hard-coded Credentials Vulnerability | `2026-12-18` | `693a670fe9aa` |
+| **HIGH** | [CVE-2026-61657](https://github.com/advisories/GHSA-m257-f4fp-gr9f) | `GITHUB_GHSA` | maven: io.github.ndsev:zserio-ru… | `0.8%` / `7.5` | zserio-runtime: Denial of service via unchecked variable-… | `2026-12-18` | `851aebb2ca8a` |
+| **KEV / CRITICAL** | [CVE-2026-146888](https://nvd.nist.gov/vuln/detail/CVE-2026-146888) | `CISA_KEV` | Mitel: MiCollab | `-` / `-` | Mitel MiCollab OS Command Injection Vulnerability | `2026-12-18` | `4b15801eab09` |
+| **KEV / CRITICAL** | [CVE-2026-155111](https://nvd.nist.gov/vuln/detail/CVE-2026-155111) | `CISA_KEV` | Mitel: MiCollab | `-` / `-` | Mitel MiCollab Initialization of a Resource with an Insec… | `2026-12-18` | `f1ff64f21250` |
+| **HIGH** | [GHSA-w2xj-4v44-6rqr](https://github.com/advisories/GHSA-w2xj-4v44-6rqr) | `GITHUB_GHSA` | actions: getplumber/plumber (<= 0.… | `-` / `8.8` | plumber: Remote Code Execution and Arbitrary File Read fr… | `2026-12-18` | `374ceeeb6528` |
+| **KEV / CRITICAL** | [CVE-2026-155112](https://nvd.nist.gov/vuln/detail/CVE-2026-155112) | `CISA_KEV` | Mitel: MiCollab | `-` / `-` | Mitel MiCollab OS Command Injection Vulnerability | `2026-12-18` | `323d56886b45` |
+| **KEV / CRITICAL** | [CVE-2026-155117](https://nvd.nist.gov/vuln/detail/CVE-2026-155117) | `CISA_KEV` | Mitel: MiCollab | `-` / `-` | Mitel MiCollab Untrusted Search Path Vulnerability | `2026-12-18` | `a89b5ddd80a7` |
+| **HIGH** | [GHSA-5948-5q78-cvg6](https://github.com/advisories/GHSA-5948-5q78-cvg6) | `GITHUB_GHSA` | pip: pretalx (< 2026.2.0) | `-` / `8.7` | pretalx: Stored Cross-Site Scripting in Organiser Backend | `2026-12-18` | `39e947b39d9f` |
 
 ---
 
