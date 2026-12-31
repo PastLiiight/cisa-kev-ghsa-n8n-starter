@@ -2,8 +2,8 @@
 
 Auto-updated daily snapshot of cross-correlated **CISA Known Exploited Vulnerabilities (KEV)**, **GitHub Reviewed Security Advisories (GHSA)**, and live **FIRST.org EPSS** exploitation probability scores.
 
-- **Featured Advisories:** `15` (`In CISA KEV`: `10`, `GHSA`: `5`, `Known Ransomware`: `0`, `EPSS >= 50%`: `2`)
-- **Latest Advisory Publication (UTC):** `2026-12-30T00:52:20Z`
+- **Featured Advisories:** `15` (`In CISA KEV`: `10`, `GHSA`: `5`, `Known Ransomware`: `0`, `EPSS >= 50%`: `1`)
+- **Latest Advisory Publication (UTC):** `2026-12-31T00:23:09Z`
 - **Hosted Apify Actor (128 MB, Zero Proxy Cost, MCP & SOC/n8n Ready):** [apify.com/zhengheee/cisa-kev-ghsa-cve-diff](https://apify.com/zhengheee/cisa-kev-ghsa-cve-diff)
 - **Managed Custom SBOM & Tech-Stack Zero-Day Watchlists:** [pastlight.dev](https://pastlight.dev/)
 
@@ -11,21 +11,21 @@ Auto-updated daily snapshot of cross-correlated **CISA Known Exploited Vulnerabi
 
 | Signal | CVE / Advisory | Source | Vendor / Package | EPSS / CVSS | Title | Published | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **KEV / CRITICAL** | [CVE-2020-15175](https://nvd.nist.gov/vuln/detail/CVE-2020-15175) | `CISA_KEV` | GLPI Project / Te…: GLPI | `69.9%` / `-` | Teclib GLPI Files or Directories Accessible to External P… | `2026-12-29` | `67995a5e7ab7` |
-| **KEV / CRITICAL** | [CVE-2026-52728](https://nvd.nist.gov/vuln/detail/CVE-2026-52728) | `CISA_KEV` | pluginsGLPI: GenericObject | `0.7%` / `-` | pluginsGLPI GenericObject Improper Control of Generation… | `2026-12-29` | `471e7a41fece` |
-| **HIGH** | [CVE-2026-162103](https://github.com/advisories/GHSA-fqqw-8w82-9whr) | `GITHUB_GHSA` | npm: html-minifier (<= 5.6.3);… | `-` / `8.1` | HTML Minifier: Template injection through escaped templat… | `2026-12-30` | `b95425638158` |
-| **KEV / CRITICAL** | [CVE-2026-149358](https://nvd.nist.gov/vuln/detail/CVE-2026-149358) | `CISA_KEV` | CAREL: boss Supervisors | `-` / `-` | CAREL boss Supervisors Use of Weak Credentials Vulnerabil… | `2026-12-29` | `96b2ee96efa9` |
-| **KEV / CRITICAL** | [CVE-2026-139968](https://nvd.nist.gov/vuln/detail/CVE-2026-139968) | `CISA_KEV` | Six Apart: Movable Type | `8.8%` / `-` | Six Apart Movable Type Code Injection Vulnerability | `2026-12-28` | `c3114d944b01` |
-| **HIGH** | [CVE-2026-159083](https://github.com/advisories/GHSA-6jp5-wpxx-g65c) | `GITHUB_GHSA` | npm: node-forge (< 1.5.0) | `0.3%` / `7.5` | Forge: Denial of service via many signature checks in cer… | `2026-12-30` | `90b874df1ed5` |
-| **KEV / CRITICAL** | [CVE-2026-152654](https://nvd.nist.gov/vuln/detail/CVE-2026-152654) | `CISA_KEV` | SonicWall: SMA1000 Appliances | `2.7%` / `-` | SonicWall SMA1000 Appliances Authentication Bypass Using… | `2026-12-28` | `fec8313c9597` |
-| **KEV / CRITICAL** | [CVE-2026-155261](https://nvd.nist.gov/vuln/detail/CVE-2026-155261) | `CISA_KEV` | Rocket Software: Rocket Terminal Emulator | `1.4%` / `-` | Rocket Software Rocket Terminal Emulator Missing Authenti… | `2026-12-28` | `168dcc3d9df1` |
-| **HIGH** | [CVE-2026-161284](https://github.com/advisories/GHSA-wh4r-fjr5-fj52) | `GITHUB_GHSA` | npm: node-forge (<= 1.4.5) | `0.3%` / `7.4` | Forge: TLS server certificate verification bypass via ses… | `2026-12-30` | `7de5c4d2ed98` |
-| **KEV / CRITICAL** | [CVE-2026-125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) | `CISA_KEV` | Six Apart: Movable Type | `82.5%` / `-` | Six Apart Movable Type OS Command Injection Vulnerability | `2026-12-23` | `9a43f8533473` |
-| **KEV / CRITICAL** | [CVE-2026-156441](https://nvd.nist.gov/vuln/detail/CVE-2026-156441) | `CISA_KEV` | Quantum: CatDV | `3.0%` / `-` | Quantum CatDV Server Missing Authentication for Critical… | `2026-12-23` | `142d55e01ff4` |
-| **HIGH** | [CVE-2026-161286](https://github.com/advisories/GHSA-7v6x-962f-pq9p) | `GITHUB_GHSA` | npm: node-forge (<= 1.4.5) | `0.3%` / `7.4` | Forge: TLS certificate verification bypass when replies a… | `2026-12-30` | `6287545bc274` |
-| **KEV / CRITICAL** | [CVE-2026-156442](https://nvd.nist.gov/vuln/detail/CVE-2026-156442) | `CISA_KEV` | Quantum: CatDV | `2.2%` / `-` | Quantum CatDV Server Improper Neutralization of Special E… | `2026-12-23` | `f785e758bc1d` |
-| **KEV / CRITICAL** | [CVE-2026-144980](https://nvd.nist.gov/vuln/detail/CVE-2026-144980) | `CISA_KEV` | Six Apart: Movable Type | `1.3%` / `-` | Six Apart Movable Type Observable Discrepancy Vulnerabili… | `2026-12-23` | `ec5e10b10cd2` |
-| **HIGH** | [CVE-2026-161287](https://github.com/advisories/GHSA-54mv-5qqw-jjmg) | `GITHUB_GHSA` | npm: node-forge (= 1.4.5) | `0.5%` / `7.5` | Forge: Denial of service via long host names in X.509 nam… | `2026-12-30` | `db5156efc0e4` |
+| **KEV / CRITICAL** | [CVE-2026-160619](https://nvd.nist.gov/vuln/detail/CVE-2026-160619) | `CISA_KEV` | PaperCut: MF | `1.5%` / `-` | PaperCut MF Deserialization of Untrusted Data Vulnerabili… | `2026-12-30` | `c81443d85972` |
+| **KEV / CRITICAL** | [CVE-2026-149566](https://nvd.nist.gov/vuln/detail/CVE-2026-149566) | `CISA_KEV` | Broadcom: VMware vCenter | `1.3%` / `-` | Broadcom VMware vCenter OS Command Injection Vulnerability | `2026-12-30` | `fac32fe58223` |
+| **CRITICAL** | [CVE-2026-15978](https://github.com/advisories/GHSA-cpqq-22v3-2wfm) | `GITHUB_GHSA` | pip: sglang (>= 0.4.0, < 1.0.0) | `0.5%` / `9.1` | SGLang: Unauthenticated model weight exfiltration and tam… | `2026-12-30` | `a19af2a43480` |
+| **KEV / CRITICAL** | [CVE-2026-107101](https://nvd.nist.gov/vuln/detail/CVE-2026-107101) | `CISA_KEV` | Trellix: Trellix HX Console | `0.8%` / `-` | Trellix HX Console Authentication Bypass by Spoofing Vuln… | `2026-12-30` | `aaa6d8b2176d` |
+| **KEV / CRITICAL** | [CVE-2026-107105](https://nvd.nist.gov/vuln/detail/CVE-2026-107105) | `CISA_KEV` | Trellix: Trellix HX Console | `0.8%` / `-` | Trellix HX Console Authentication Bypass Using an Alterna… | `2026-12-30` | `6232053b2c46` |
+| **CRITICAL** | [CVE-2026-162279](https://github.com/advisories/GHSA-7r39-x8rp-x2hf) | `GITHUB_GHSA` | rubygems: debug (< 1.11.2) | `0.5%` / `9.2` | debug: Remote debugger cookie is not checked for some kin… | `2026-12-30` | `6b351b46cbbc` |
+| **KEV / CRITICAL** | [CVE-2026-94182](https://nvd.nist.gov/vuln/detail/CVE-2026-94182) | `CISA_KEV` | PaperCut: PaperCut NG/MF | `0.8%` / `-` | PaperCut NG/MF Weak Authentication Vulnerability | `2026-12-30` | `1ca892d58073` |
+| **KEV / CRITICAL** | [CVE-2026-13403](https://nvd.nist.gov/vuln/detail/CVE-2026-13403) | `CISA_KEV` | Trellix: Trellix HX Console | `0.7%` / `-` | Trellix HX Console Server-Side Request Forgery Vulnerabil… | `2026-12-30` | `9fd00349c775` |
+| **CRITICAL** | [CVE-2026-162280](https://github.com/advisories/GHSA-wg5r-4h8f-3w25) | `GITHUB_GHSA` | rubygems: debug (>= 1.6.0, < 1.11.2) | `0.5%` / `9.2` | debug: Remote rdbg cookie can be bypassed by sending the… | `2026-12-30` | `5b0d9e277924` |
+| **KEV / CRITICAL** | [CVE-2026-160618](https://nvd.nist.gov/vuln/detail/CVE-2026-160618) | `CISA_KEV` | PaperCut: NG/MF | `0.6%` / `-` | PaperCut MF External Control of File Name or Path Vulnera… | `2026-12-30` | `2bd20d28fdfc` |
+| **KEV / CRITICAL** | [CVE-2026-160616](https://nvd.nist.gov/vuln/detail/CVE-2026-160616) | `CISA_KEV` | PaperCut: PaperCut NG/MF | `0.5%` / `-` | PaperCut NG/MF Insufficient Granularity of Access Control… | `2026-12-30` | `e1d161336d86` |
+| **CRITICAL** | [CVE-2026-64625](https://github.com/advisories/GHSA-rc5x-vh5v-473f) | `GITHUB_GHSA` | composer: wwbn/avideo (<= 29.0) | `0.4%` / `9.3` | AVideo has an incomplete fix for CVE-2026-45578: `execAsy… | `2026-12-30` | `c72ee88f25ac` |
+| **KEV / CRITICAL** | [CVE-2020-15175](https://nvd.nist.gov/vuln/detail/CVE-2020-15175) | `CISA_KEV` | GLPI Project / Te…: GLPI | `69.8%` / `-` | Teclib GLPI Files or Directories Accessible to External P… | `2026-12-29` | `67995a5e7ab7` |
+| **KEV / CRITICAL** | [CVE-2026-161211](https://nvd.nist.gov/vuln/detail/CVE-2026-161211) | `CISA_KEV` | Validator: Nu.Validator | `6.3%` / `-` | Validator Nu.Validator Improper Control of Generation of… | `2026-12-29` | `8e12e4051cde` |
+| **HIGH** | [CVE-2026-162250](https://github.com/advisories/GHSA-8862-65x6-997w) | `GITHUB_GHSA` | npm: ws (>= 2.0.0, < 5.2.10);… | `0.6%` / `7.5` | ws: DoS via unaborted decompression after payload limit e… | `2026-12-31` | `e4be91487ab7` |
 
 ---
 
